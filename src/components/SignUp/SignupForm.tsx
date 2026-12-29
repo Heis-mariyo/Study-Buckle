@@ -1,96 +1,115 @@
 "use client";
-import React, { useState } from 'react';
-import { Eye, EyeOff, ArrowRight } from 'lucide-react';
-// import { useRouter } from 'next/navigation'; // Commented out for preview compatibility
+import React, { useState } from "react";
+import Link from "next/link";
+import { Eye, EyeOff, ArrowRight } from "lucide-react";
 
 const SignupForm = () => {
   const [showPassword, setShowPassword] = useState(false);
-  // const router = useRouter(); 
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // 1. Here you would normally send data to your backend/Firebase.
-    // 2. Once successful, you redirect the user.
-    
-    // Simulating a successful signup that sends them to the Login page:
-    window.location.href = '/login'; 
+    window.location.href = "/login";
   };
 
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl animate-fade-in-up">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Create your account</h1>
-        <p className="text-gray-400 text-sm">Start generating custom exam questions and prep cards.</p>
+    <div className="bg-[#FFFFFF] dark:bg-[#1C1E29] border border-[#E2E8F0] dark:border-[#303241] rounded-2xl p-8 shadow-sm animate-fade-in-up">
+      <div className="mb-7">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#0D9488] dark:text-[#2DD4BF] mb-1.5">
+          Get Started
+        </p>
+        <h1 className="font-serif text-3xl font-semibold text-[#1E293B] dark:text-[#E5E7EB] mb-1.5">
+          Create your account
+        </h1>
+        <p className="text-[#64748B] dark:text-[#9CA3AF] text-sm">
+          Organise lecture materials, flashcards, and tutorial practice in one
+          place.
+        </p>
       </div>
 
       <form className="space-y-4" onSubmit={handleSignup}>
         {/* Full Name */}
-        <div className="space-y-1">
-          <label className="text-xs font-bold text-gray-400 uppercase tracking-wider">Full Name</label>
-          <input 
-            type="text" 
-            placeholder="Student Name"
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-[#64748B] dark:text-[#9CA3AF] uppercase tracking-wider">
+            Full Name
+          </label>
+          <input
+            type="text"
+            placeholder="Mario Izunobi"
             required
-            className="w-full bg-[#0a1f33]/50 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#2fcf9c] focus:ring-1 focus:ring-[#2fcf9c] transition-all"
+            className="w-full bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] rounded-xl px-4 py-3 text-sm text-[#1E293B] dark:text-[#E5E7EB] placeholder-[#64748B]/60 dark:placeholder-[#9CA3AF]/60 focus:outline-none focus:border-[#4F46E5] dark:focus:border-[#A5B4FC] transition-colors"
             suppressHydrationWarning
           />
         </div>
 
         {/* Email */}
-        <div className="space-y-1">
-          <label className="text-xs font-bold text-gray-400 uppercase tracking-wider">Email Address</label>
-          <input 
-            type="email" 
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-[#64748B] dark:text-[#9CA3AF] uppercase tracking-wider">
+            Email Address
+          </label>
+          <input
+            type="email"
             placeholder="student@university.edu"
             required
-            className="w-full bg-[#0a1f33]/50 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#2fcf9c] focus:ring-1 focus:ring-[#2fcf9c] transition-all"
+            className="w-full bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] rounded-xl px-4 py-3 text-sm text-[#1E293B] dark:text-[#E5E7EB] placeholder-[#64748B]/60 dark:placeholder-[#9CA3AF]/60 focus:outline-none focus:border-[#4F46E5] dark:focus:border-[#A5B4FC] transition-colors"
             suppressHydrationWarning
           />
         </div>
 
         {/* Password */}
-        <div className="space-y-1 relative">
-          <label className="text-xs font-bold text-gray-400 uppercase tracking-wider">Password</label>
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-[#64748B] dark:text-[#9CA3AF] uppercase tracking-wider">
+            Password
+          </label>
           <div className="relative">
-            <input 
-              type={showPassword ? "text" : "password"} 
+            <input
+              type={showPassword ? "text" : "password"}
               placeholder="••••••••"
               required
-              className="w-full bg-[#0a1f33]/50 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#2fcf9c] focus:ring-1 focus:ring-[#2fcf9c] transition-all pr-10"
+              className="w-full bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] rounded-xl px-4 py-3 pr-10 text-sm text-[#1E293B] dark:text-[#E5E7EB] placeholder-[#64748B]/60 dark:placeholder-[#9CA3AF]/60 focus:outline-none focus:border-[#4F46E5] dark:focus:border-[#A5B4FC] transition-colors"
               suppressHydrationWarning
             />
-            <button 
+            <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] dark:text-[#9CA3AF] hover:text-[#1E293B] dark:hover:text-[#E5E7EB] transition-colors cursor-pointer"
               suppressHydrationWarning
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
             </button>
           </div>
         </div>
 
-        <button 
+        <button
           type="submit"
-          className="w-full bg-[#2fcf9c] hover:bg-[#3ddc95] text-[#0a1f33] font-bold py-3.5 rounded-lg transition-all transform hover:scale-[1.02] shadow-[0_0_20px_rgba(47,207,156,0.3)] mt-6 flex items-center justify-center gap-2"
+          className="w-full bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#A5B4FC] dark:hover:bg-[#818CF8] text-white dark:text-[#12131A] font-semibold py-3 rounded-xl transition-colors mt-2 flex items-center justify-center gap-2 cursor-pointer"
           suppressHydrationWarning
         >
-          Create Account <ArrowRight size={18} />
+          Create Account <ArrowRight size={17} />
         </button>
       </form>
 
       {/* Footer */}
-      <div className="mt-8 text-center border-t border-white/10 pt-6">
-        <p className="text-gray-400 text-sm mb-4">
-          Already have an account?{' '}
-          {/* This is a simple link because it's just navigation, not a form submission */}
-          <a href="/login" className="text-[#2fcf9c] font-bold hover:underline">
+      <div className="mt-7 text-center border-t border-[#E2E8F0] dark:border-[#303241] pt-5">
+        <p className="text-[#64748B] dark:text-[#9CA3AF] text-sm mb-3">
+          Already have an account?{" "}
+          <Link
+            href="/login"
+            className="text-[#4F46E5] dark:text-[#A5B4FC] font-semibold hover:underline"
+          >
             Log in
-          </a>
+          </Link>
         </p>
-        <p className="text-xs text-gray-500 leading-relaxed">
-          By signing up, you agree to our <a href="#" className="underline hover:text-gray-400">Terms</a> and <a href="#" className="underline hover:text-gray-400">Privacy Policy</a>.
+        <p className="text-xs text-[#64748B] dark:text-[#9CA3AF]">
+          By signing up, you agree to our{" "}
+          <a href="#" className="underline hover:text-[#1E293B] dark:hover:text-[#E5E7EB]">
+            Terms
+          </a>{" "}
+          and{" "}
+          <a href="#" className="underline hover:text-[#1E293B] dark:hover:text-[#E5E7EB]">
+            Privacy Policy
+          </a>
+          .
         </p>
       </div>
     </div>

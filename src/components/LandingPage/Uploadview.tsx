@@ -1,56 +1,71 @@
 import React from "react";
-import { Upload, FileText, Clock, Brain } from "lucide-react";
+import { Upload, FileText, Clock, Brain, ArrowLeft } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 
 const UploadView = () => {
-    const { handleUpload, uploading, resetApp } = useAppStore();
-    return (
-        <div className="min-h-screen bg-[#0a1f33] relative overflow-hidden pt-24 flex items-center justify-center px-4">
-            {/* Background Elements */}
-            <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#2fcf9c] rounded-full opacity-5 blur-[120px]"></div>
-            <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-blue-600 rounded-full opacity-5 blur-[100px]"></div>
+  const { handleUpload, uploading, resetApp } = useAppStore();
 
-            <div className="w-full max-w-4xl mx-auto relative z-10">
-            <div className="text-center mb-12">
-                <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Ready to Buckle?</h2>
-                <p className="text-gray-400 text-lg">Upload handouts, past questions, or handwritten notes.</p>
-            </div>
-
-            <div 
-                className={`bg-white/5 backdrop-blur-lg border-2 border-dashed ${uploading ? 'border-[#2fcf9c]' : 'border-gray-600'} hover:border-[#2fcf9c] hover:bg-white/10 rounded-2xl p-12 text-center transition-all cursor-pointer group`}
-                onClick={handleUpload}
-            >
-                <div className="w-20 h-20 bg-[#0a1f33] rounded-full mx-auto flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-xl border border-gray-700">
-                {uploading ? (
-                    <div className="animate-spin w-8 h-8 border-2 border-white border-t-transparent rounded-full"></div>
-                ) : (
-                    <Upload className="w-8 h-8 text-[#2fcf9c]" />
-                )}
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-2">
-                {uploading ? 'Uploading...' : 'Drop files here or click to upload'}
-                </h3>
-                <p className="text-gray-400 mb-8">PDF, JPG, PNG, DOCX supported</p>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-lg mx-auto">
-                    <div className="flex flex-col items-center gap-2 text-sm text-gray-500 group-hover:text-gray-300 transition-colors">
-                    <FileText size={20}/> Handouts
-                    </div>
-                    <div className="flex flex-col items-center gap-2 text-sm text-gray-500 group-hover:text-gray-300 transition-colors">
-                    <Clock size={20}/> Past Questions
-                    </div>
-                    <div className="flex flex-col items-center gap-2 text-sm text-gray-500 group-hover:text-gray-300 transition-colors">
-                    <Brain size={20}/> Lecture Notes
-                    </div>
-                </div>
-            </div>
-            
-            <button onClick={resetApp} className="mt-8 text-gray-500 hover:text-white w-full text-center text-sm underline">
-                Back to Home
-            </button>
-            </div>
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#12131A] pt-28 pb-16 flex items-center justify-center px-6">
+      <div className="w-full max-w-3xl mx-auto">
+        <div className="text-center mb-10">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F59E0B]/10 dark:bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24] text-xs font-semibold mb-4">
+            <Upload size={13} /> Quick Study Kit Generator
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E5E7EB] mb-3">
+            Ready to buckle down?
+          </h2>
+          <p className="text-[#64748B] dark:text-[#9CA3AF] text-base max-w-lg mx-auto">
+            Upload handouts, past questions, or lecture notes to generate a
+            structured study kit.
+          </p>
         </div>
-    );
+
+        <div
+          onClick={handleUpload}
+          className={`bg-[#FFFFFF] dark:bg-[#1C1E29] border-2 border-dashed ${
+            uploading
+              ? "border-[#4F46E5] dark:border-[#A5B4FC]"
+              : "border-[#E2E8F0] dark:border-[#303241] hover:border-[#4F46E5] dark:hover:border-[#A5B4FC]"
+          } rounded-2xl p-10 sm:p-14 text-center transition-all cursor-pointer group shadow-sm`}
+        >
+          <div className="w-16 h-16 bg-[#F1F5F9] dark:bg-[#12131A] rounded-2xl mx-auto flex items-center justify-center mb-5 group-hover:scale-105 transition-transform border border-[#E2E8F0] dark:border-[#303241]">
+            {uploading ? (
+              <div className="animate-spin w-7 h-7 border-2 border-[#4F46E5] dark:border-[#A5B4FC] border-t-transparent rounded-full" />
+            ) : (
+              <Upload className="w-7 h-7 text-[#F59E0B] dark:text-[#FBBF24]" />
+            )}
+          </div>
+          <h3 className="font-serif text-2xl font-semibold text-[#1E293B] dark:text-[#E5E7EB] mb-2">
+            {uploading ? "Uploading your material..." : "Drop files here or click to upload"}
+          </h3>
+          <p className="text-sm text-[#64748B] dark:text-[#9CA3AF] mb-8">
+            PDF, JPG, PNG, and DOCX supported
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto">
+            <div className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] text-xs font-medium text-[#64748B] dark:text-[#9CA3AF]">
+              <FileText size={16} className="text-[#4F46E5] dark:text-[#A5B4FC]" /> Handouts
+            </div>
+            <div className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] text-xs font-medium text-[#64748B] dark:text-[#9CA3AF]">
+              <Clock size={16} className="text-[#F59E0B] dark:text-[#FBBF24]" /> Past Questions
+            </div>
+            <div className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] text-xs font-medium text-[#64748B] dark:text-[#9CA3AF]">
+              <Brain size={16} className="text-[#0D9488] dark:text-[#2DD4BF]" /> Lecture Notes
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={resetApp}
+          className="mt-8 mx-auto flex items-center gap-2 text-sm font-medium text-[#64748B] dark:text-[#9CA3AF] hover:text-[#1E293B] dark:hover:text-[#E5E7EB] transition-colors cursor-pointer"
+        >
+          <ArrowLeft size={15} /> Back to Study Buckle home
+        </button>
+      </div>
+    </div>
+  );
 };
 
 export default UploadView;

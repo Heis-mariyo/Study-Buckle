@@ -1,5 +1,6 @@
-import React from 'react';
-import { Zap } from 'lucide-react';
+import React from "react";
+import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -7,30 +8,32 @@ interface AuthLayoutProps {
 
 const AuthLayout = ({ children }: AuthLayoutProps) => {
   return (
-    <div className="min-h-screen bg-[#0a1f33] relative overflow-hidden flex items-center justify-center px-4 py-20">
-      {/* Background Elements */}
-      <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#2fcf9c] rounded-full opacity-5 blur-[120px]"></div>
-      <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-blue-600 rounded-full opacity-5 blur-[100px]"></div>
-
-      {/* Navbar Minimal */}
-      <nav className="absolute top-0 left-0 w-full px-6 pt-8 pb-6 md:p-6 flex justify-between items-center z-20">
-        <a href="/" className="flex items-center gap-2">
-          {/* Logo Container */}
-          <div className="relative w-15 h-15 flex items-center justify-center">
-            <img 
-              src="/images/logo.png" 
-              alt="StudyBuckle Logo"
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#12131A] text-[#1E293B] dark:text-[#E5E7EB] relative flex flex-col justify-between px-4 py-6">
+      {/* Top Bar */}
+      <nav className="max-w-7xl w-full mx-auto px-2 sm:px-6 flex justify-between items-center">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="w-9 h-9 rounded-xl bg-[#4F46E5]/10 dark:bg-[#A5B4FC]/10 border border-[#E2E8F0] dark:border-[#303241] p-1.5 flex items-center justify-center">
+            <img
+              src="/images/logo.png"
+              alt="Study Buckle Logo"
               className="object-contain w-full h-full"
             />
           </div>
-          <span className="text-2xl font-bold text-white tracking-tight">StudyBuckle</span>
-        </a>
+          <span className="font-serif text-xl font-semibold tracking-tight text-[#1E293B] dark:text-[#E5E7EB] group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FC] transition-colors">
+            Study Buckle
+          </span>
+        </Link>
+
+        <ThemeToggle />
       </nav>
 
       {/* Content Container */}
-      <div className="relative z-10 w-full max-w-md">
-        {children}
-      </div>
+      <main className="w-full max-w-md mx-auto my-10">{children}</main>
+
+      {/* Minimal Footer */}
+      <footer className="text-center text-xs text-[#64748B] dark:text-[#9CA3AF] pb-2">
+        © {new Date().getFullYear()} Study Buckle. Academic study companion.
+      </footer>
     </div>
   );
 };

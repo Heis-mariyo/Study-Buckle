@@ -1,190 +1,320 @@
 "use client";
-import React from 'react';
-import DashboardLayout from '../../components/DashboardLayout';
-import { 
-  Upload, 
-  FileText, 
-  Brain, 
-  Zap, 
-  MoreVertical, 
-  Clock, 
-  TrendingUp,
+import React from "react";
+import Link from "next/link";
+import DashboardLayout from "../../components/DashboardLayout";
+import {
   ArrowRight,
-  Plus
-} from 'lucide-react';
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  FileText,
+  Layers,
+  Plus,
+  Target,
+  Upload,
+} from "lucide-react";
+import {
+  FLASHCARD_DECKS,
+  STUDY_RESOURCES,
+  STUDY_SUBJECTS,
+  WEEKLY_STUDY_HOURS,
+} from "../../data/studyData";
 
 export default function Dashboard() {
+  const maxHours = Math.max(...WEEKLY_STUDY_HOURS.map((d) => d.hours));
+
   return (
     <DashboardLayout>
-      {/* 1. Welcome Header */}
-      <div className="mb-10">
-        <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
-          Welcome back, <span className="text-[#2fcf9c]">Mario!</span>
-        </h1>
-        <p className="text-gray-400 text-lg">
-          Your study companion, one upload away.
-        </p>
+      {/* 1. Personalised Welcome Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#4F46E5] dark:text-[#A5B4FC] mb-1.5">
+            Student Workspace
+          </p>
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E5E7EB]">
+            Welcome back, Mario
+          </h1>
+          <p className="text-[#64748B] dark:text-[#9CA3AF] text-sm sm:text-base mt-1">
+            You have 2 active study plans and 14 cards due for review today.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F59E0B]/10 dark:bg-[#FBBF24]/15 border border-[#F59E0B]/25 dark:border-[#FBBF24]/25 text-[#B45309] dark:text-[#FBBF24] text-xs font-semibold">
+            <Clock size={14} /> ECON 101 Midterm in 6 days
+          </span>
+          <Link
+            href="/dashboard/generate"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#A5B4FC] dark:hover:bg-[#818CF8] text-white dark:text-[#12131A] text-sm font-semibold transition-colors"
+          >
+            <Upload size={15} /> Upload Material
+          </Link>
+        </div>
       </div>
 
-      {/* 2. Stats Overview Row */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
-        {[
-          { label: 'Total Uploads', value: '12', icon: FileText, color: 'text-blue-400', bg: 'bg-blue-400/10' },
-          { label: 'Cards Mastered', value: '85', icon: Zap, color: 'text-yellow-400', bg: 'bg-yellow-400/10' },
-          { label: 'Questions Practiced', value: '124', icon: Brain, color: 'text-purple-400', bg: 'bg-purple-400/10' },
-          { label: 'Study Streak', value: '3 Days', icon: TrendingUp, color: 'text-[#2fcf9c]', bg: 'bg-[#2fcf9c]/10' },
-        ].map((stat, i) => (
-          <div key={i} className="bg-[#050f19] border border-white/5 p-5 rounded-2xl flex items-center gap-4 hover:border-white/10 transition-colors">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${stat.bg} ${stat.color}`}>
-              <stat.icon size={24} />
+      {/* 2. Main Asymmetric Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+        {/* Left: Continue Learning Spotlight (7 cols) */}
+        <div className="lg:col-span-7 bg-[#FFFFFF] dark:bg-[#1C1E29] border border-[#E2E8F0] dark:border-[#303241] rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] bg-[#0D9488]/10 dark:bg-[#2DD4BF]/10 px-2.5 py-1 rounded-full">
+                <CheckCircle2 size={13} /> Continue Learning
+              </span>
+              <span className="text-xs text-[#64748B] dark:text-[#9CA3AF]">
+                Last studied 2 hours ago
+              </span>
             </div>
+
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1E293B] dark:text-[#E5E7EB] mb-2">
+              ECON 101: Market Forces &amp; Elasticity
+            </h2>
+            <p className="text-sm text-[#64748B] dark:text-[#9CA3AF] leading-relaxed mb-6">
+              Pick up where you left off—review 5 remaining elasticity flashcards
+              or complete Tutorial Set 4 before your next lecture.
+            </p>
+          </div>
+
+          <div className="space-y-4">
             <div>
-              <p className="text-2xl font-bold text-white">{stat.value}</p>
-              <p className="text-xs text-gray-400 uppercase font-bold tracking-wider">{stat.label}</p>
+              <div className="flex justify-between text-xs font-medium mb-1.5">
+                <span className="text-[#64748B] dark:text-[#9CA3AF]">
+                  Module Completion
+                </span>
+                <span className="text-[#0D9488] dark:text-[#2DD4BF] font-semibold">
+                  78% complete
+                </span>
+              </div>
+              <div className="h-2 rounded-full bg-[#F1F5F9] dark:bg-[#12131A] overflow-hidden">
+                <div className="h-full w-[78%] rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/dashboard/decks"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#A5B4FC] dark:hover:bg-[#818CF8] text-white dark:text-[#12131A] text-sm font-semibold transition-colors"
+              >
+                <Layers size={16} /> Review Flashcards
+              </Link>
+              <Link
+                href="/dashboard/exam"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] hover:border-[#4F46E5]/50 text-[#1E293B] dark:text-[#E5E7EB] text-sm font-medium transition-colors"
+              >
+                <Target size={16} /> Practice Questions
+              </Link>
             </div>
           </div>
-        ))}
+        </div>
+
+        {/* Right: Weekly Study Activity (5 cols) */}
+        <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#1C1E29] border border-[#E2E8F0] dark:border-[#303241] rounded-2xl p-6 flex flex-col justify-between">
+          <div className="flex items-start justify-between mb-6">
+            <div>
+              <h3 className="font-serif text-xl font-semibold text-[#1E293B] dark:text-[#E5E7EB]">
+                Study Rhythm
+              </h3>
+              <p className="text-xs text-[#64748B] dark:text-[#9CA3AF] mt-0.5">
+                13.6 focused hours this week
+              </p>
+            </div>
+            <span className="text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] bg-[#0D9488]/10 dark:bg-[#2DD4BF]/10 px-2.5 py-1 rounded-full">
+              5-day streak
+            </span>
+          </div>
+
+          <div className="grid grid-cols-7 gap-2.5 items-end h-32 pt-2">
+            {WEEKLY_STUDY_HOURS.map((item) => {
+              const heightPct = Math.round((item.hours / maxHours) * 100);
+              const isPeak = item.hours === maxHours;
+              return (
+                <div
+                  key={item.day}
+                  className="flex flex-col items-center gap-2 h-full justify-end"
+                >
+                  <div className="w-full flex-1 flex items-end">
+                    <div
+                      className={`w-full rounded-t-lg transition-all ${
+                        isPeak
+                          ? "bg-[#4F46E5] dark:bg-[#A5B4FC]"
+                          : "bg-[#E2E8F0] dark:bg-[#303241] hover:bg-[#4F46E5]/60 dark:hover:bg-[#A5B4FC]/60"
+                      }`}
+                      style={{ height: `${heightPct}%` }}
+                      title={`${item.day}: ${item.hours} hrs`}
+                    />
+                  </div>
+                  <span className="text-[11px] font-medium text-[#64748B] dark:text-[#9CA3AF]">
+                    {item.day}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        {/* Left Column (Main Actions) */}
-        <div className="lg:col-span-2 space-y-8">
-          
-          {/* Smart Prep Generator */}
-          <section>
-            <div className="flex justify-between items-end mb-4">
-              <div>
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                  <Brain className="text-[#2fcf9c]" size={24}/> Smart Prep Generator
-                </h2>
-                <p className="text-sm text-gray-400">Study smarter, not harder.</p>
-              </div>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <button className="bg-gradient-to-br from-[#050f19] to-[#0a1f33] border border-white/10 p-6 rounded-2xl text-left hover:border-[#2fcf9c] group transition-all">
-                <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 mb-4 group-hover:scale-110 transition-transform">
-                  <FileText size={20} />
+      {/* 3. Subject & Topic Collections */}
+      <section className="mb-8">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-serif text-2xl font-semibold text-[#1E293B] dark:text-[#E5E7EB]">
+            Your Subjects
+          </h2>
+          <Link
+            href="/dashboard/library"
+            className="text-sm font-medium text-[#4F46E5] dark:text-[#A5B4FC] hover:underline inline-flex items-center gap-1"
+          >
+            Browse Study Library <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          {STUDY_SUBJECTS.map((sub) => {
+            const barColor =
+              sub.accent === "teal"
+                ? "bg-[#0D9488] dark:bg-[#2DD4BF]"
+                : sub.accent === "amber"
+                ? "bg-[#F59E0B] dark:bg-[#FBBF24]"
+                : "bg-[#4F46E5] dark:bg-[#A5B4FC]";
+
+            return (
+              <Link
+                key={sub.id}
+                href="/dashboard/library"
+                className="bg-[#FFFFFF] dark:bg-[#1C1E29] border border-[#E2E8F0] dark:border-[#303241] hover:border-[#4F46E5]/50 dark:hover:border-[#A5B4FC]/50 rounded-2xl p-5 transition-colors group"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#F1F5F9] dark:bg-[#12131A] text-[#64748B] dark:text-[#9CA3AF]">
+                    {sub.code}
+                  </span>
+                  <span className="text-xs font-semibold text-[#1E293B] dark:text-[#E5E7EB]">
+                    {sub.progress}%
+                  </span>
                 </div>
-                <h3 className="font-bold text-white mb-1">Question Gen</h3>
-                <p className="text-xs text-gray-400">AI-generated likely exam questions.</p>
-              </button>
-
-              <button className="bg-gradient-to-br from-[#050f19] to-[#0a1f33] border border-white/10 p-6 rounded-2xl text-left hover:border-[#2fcf9c] group transition-all">
-                <div className="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center text-yellow-400 mb-4 group-hover:scale-110 transition-transform">
-                  <Zap size={20} />
+                <h3 className="font-semibold text-sm text-[#1E293B] dark:text-[#E5E7EB] group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FC] transition-colors mb-1 line-clamp-1">
+                  {sub.name}
+                </h3>
+                <p className="text-xs text-[#64748B] dark:text-[#9CA3AF] mb-4">
+                  {sub.topicsCount} topics • {sub.resourcesCount} materials
+                </p>
+                <div className="h-1.5 rounded-full bg-[#F1F5F9] dark:bg-[#12131A] overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${barColor}`}
+                    style={{ width: `${sub.progress}%` }}
+                  />
                 </div>
-                <h3 className="font-bold text-white mb-1">Flashcards</h3>
-                <p className="text-xs text-gray-400">Bite-sized cards for fast revision.</p>
-              </button>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
-              <button className="bg-gradient-to-br from-[#050f19] to-[#0a1f33] border border-white/10 p-6 rounded-2xl text-left hover:border-[#2fcf9c] group transition-all">
-                <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
-                  <Brain size={20} />
-                </div>
-                <h3 className="font-bold text-white mb-1">Auto-Summary</h3>
-                <p className="text-xs text-gray-400">Clean chapter-by-chapter notes.</p>
-              </button>
-            </div>
-          </section>
+      {/* 4. Recent Materials & Quick Decks */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Recently Accessed Materials (8 cols) */}
+        <section className="lg:col-span-8">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-serif text-2xl font-semibold text-[#1E293B] dark:text-[#E5E7EB]">
+              Recently Accessed Materials
+            </h2>
+            <Link
+              href="/dashboard/library"
+              className="text-sm font-medium text-[#4F46E5] dark:text-[#A5B4FC] hover:underline"
+            >
+              View all
+            </Link>
+          </div>
 
-          {/* Recent Uploads */}
-          <section>
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-white">Recent Uploads</h2>
-              <button className="text-sm text-[#2fcf9c] hover:underline flex items-center gap-1">
-                View All <ArrowRight size={14} />
-              </button>
-            </div>
-            
-            <div className="bg-[#050f19] border border-white/10 rounded-2xl overflow-hidden">
-              {/* Empty State (Commented out for demo) */}
-              {/* <div className="p-8 text-center">
-                <p className="text-gray-400 mb-4">No uploads yet. Add your first handout to unlock tools.</p>
-                <button className="px-4 py-2 bg-[#2fcf9c] text-[#0a1f33] rounded-lg font-bold">Upload Document</button>
-              </div> */}
-
-              {/* List State */}
-              <div className="divide-y divide-white/5">
-                {[
-                  { name: 'Introduction to Microeconomics.pdf', date: '2 hours ago', size: '2.4 MB' },
-                  { name: 'GST 101 - Logic and Philosophy.docx', date: 'Yesterday', size: '1.1 MB' },
-                  { name: 'Advanced Calculus Handout.pdf', date: '3 days ago', size: '4.5 MB' },
-                ].map((file, i) => (
-                  <div key={i} className="p-4 flex items-center justify-between hover:bg-white/5 transition-colors group cursor-pointer">
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400">
-                        <FileText size={20} />
-                      </div>
-                      <div>
-                        <h4 className="text-white font-medium text-sm group-hover:text-[#2fcf9c] transition-colors">{file.name}</h4>
-                        <p className="text-xs text-gray-500">{file.date} • {file.size}</p>
-                      </div>
+          <div className="bg-[#FFFFFF] dark:bg-[#1C1E29] border border-[#E2E8F0] dark:border-[#303241] rounded-2xl divide-y divide-[#E2E8F0] dark:divide-[#303241] overflow-hidden">
+            {STUDY_RESOURCES.slice(0, 4).map((res) => (
+              <div
+                key={res.id}
+                className="p-4 flex items-center justify-between gap-4 hover:bg-[#F8FAFC] dark:hover:bg-[#12131A]/60 transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#F1F5F9] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] flex items-center justify-center text-[#4F46E5] dark:text-[#A5B4FC] shrink-0">
+                    <FileText size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <h4 className="text-sm font-semibold text-[#1E293B] dark:text-[#E5E7EB] truncate">
+                        {res.title}
+                      </h4>
+                      {res.verified && (
+                        <CheckCircle2
+                          size={14}
+                          className="text-[#0D9488] dark:text-[#2DD4BF] shrink-0"
+                        />
+                      )}
                     </div>
-                    <button className="text-gray-500 hover:text-white p-2">
-                      <MoreVertical size={18} />
-                    </button>
+                    <p className="text-xs text-[#64748B] dark:text-[#9CA3AF] mt-0.5">
+                      {res.subjectCode} • {res.type} • {res.updatedAt}
+                    </p>
                   </div>
-                ))}
-              </div>
-              
-              {/* Add New Button Row */}
-              <div className="p-4 border-t border-white/10 bg-[#0a1f33]/50">
-                <button className="w-full py-3 border border-dashed border-gray-600 rounded-xl text-gray-400 flex items-center justify-center gap-2 hover:border-[#2fcf9c] hover:text-[#2fcf9c] transition-colors">
-                  <Plus size={18} /> Upload New Handout
-                </button>
-              </div>
-            </div>
-          </section>
-
-        </div>
-
-        {/* Right Column (Side Widgets) */}
-        <div className="space-y-8">
-          
-          {/* Exam Mode Widget */}
-          <div className="bg-gradient-to-b from-[#2fcf9c] to-[#0a6b4d] rounded-2xl p-6 text-[#0a1f33] relative overflow-hidden group cursor-pointer">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
-            <div className="relative z-10">
-              <div className="w-10 h-10 bg-[#0a1f33] rounded-lg flex items-center justify-center text-[#2fcf9c] mb-4 shadow-lg">
-                <Clock size={20} />
-              </div>
-              <h3 className="text-2xl font-bold mb-2">Exam Mode</h3>
-              <p className="text-[#0a1f33]/80 text-sm mb-6 font-medium">
-                Get exam confidence, one session at a time.
-              </p>
-              <button className="w-full bg-[#0a1f33] text-white py-3 rounded-xl font-bold hover:bg-[#050f19] transition-colors shadow-lg flex items-center justify-center gap-2">
-                Start Mock Test
-              </button>
-            </div>
-          </div>
-
-          {/* Recent Decks */}
-          <div className="bg-[#050f19] border border-white/10 rounded-2xl p-6">
-            <h3 className="font-bold text-white mb-4 flex items-center gap-2">
-              <Zap size={18} className="text-yellow-400"/> Study Decks
-            </h3>
-            <div className="space-y-3">
-              {[
-                { title: 'Econ 101: Market Forces', count: '24 cards' },
-                { title: 'Philosophy Definitions', count: '15 cards' },
-              ].map((deck, i) => (
-                <div key={i} className="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 cursor-pointer transition-colors">
-                  <div>
-                    <p className="text-sm font-bold text-white">{deck.title}</p>
-                    <p className="text-xs text-gray-500">{deck.count}</p>
-                  </div>
-                  <ArrowRight size={14} className="text-gray-500" />
                 </div>
-              ))}
-              <button className="w-full py-2 text-xs text-center text-gray-500 hover:text-[#2fcf9c] border border-dashed border-gray-700 rounded-lg mt-2">
-                + Create New Deck
-              </button>
+
+                <Link
+                  href="/dashboard/library"
+                  className="text-xs font-semibold text-[#4F46E5] dark:text-[#A5B4FC] hover:underline shrink-0"
+                >
+                  Open
+                </Link>
+              </div>
+            ))}
+
+            <div className="p-3.5 bg-[#F8FAFC] dark:bg-[#12131A]/40">
+              <Link
+                href="/dashboard/generate"
+                className="w-full py-2.5 border border-dashed border-[#E2E8F0] dark:border-[#303241] hover:border-[#4F46E5] dark:hover:border-[#A5B4FC] rounded-xl text-xs font-semibold text-[#64748B] dark:text-[#9CA3AF] hover:text-[#4F46E5] dark:hover:text-[#A5B4FC] flex items-center justify-center gap-2 transition-colors"
+              >
+                <Plus size={15} /> Upload New Handout or Past Paper
+              </Link>
             </div>
           </div>
+        </section>
 
-        </div>
+        {/* Flashcard Decks Quick Access (4 cols) */}
+        <section className="lg:col-span-4">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-serif text-2xl font-semibold text-[#1E293B] dark:text-[#E5E7EB]">
+              Study Decks
+            </h2>
+            <Link
+              href="/dashboard/decks"
+              className="text-sm font-medium text-[#4F46E5] dark:text-[#A5B4FC] hover:underline"
+            >
+              Studio
+            </Link>
+          </div>
+
+          <div className="bg-[#FFFFFF] dark:bg-[#1C1E29] border border-[#E2E8F0] dark:border-[#303241] rounded-2xl p-5 space-y-3">
+            {FLASHCARD_DECKS.map((deck) => (
+              <Link
+                key={deck.id}
+                href="/dashboard/decks"
+                className="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] hover:border-[#4F46E5]/50 dark:hover:border-[#A5B4FC]/50 transition-colors group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <BookOpen
+                    size={16}
+                    className="text-[#4F46E5] dark:text-[#A5B4FC] shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#1E293B] dark:text-[#E5E7EB] truncate group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FC]">
+                      {deck.title}
+                    </p>
+                    <p className="text-xs text-[#64748B] dark:text-[#9CA3AF]">
+                      {deck.subjectCode} • {deck.cards.length} cards
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight
+                  size={15}
+                  className="text-[#64748B] dark:text-[#9CA3AF] shrink-0"
+                />
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </DashboardLayout>
   );

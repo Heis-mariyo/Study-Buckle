@@ -1,85 +1,108 @@
 "use client";
-import React, { useState } from 'react';
-import { Eye, EyeOff, LogIn } from 'lucide-react';
-// import { useRouter } from 'next/navigation'; // NOTE: Commented out for preview compatibility
+import React, { useState } from "react";
+import Link from "next/link";
+import { Eye, EyeOff, LogIn } from "lucide-react";
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
-  // const router = useRouter(); // NOTE: Commented out for preview compatibility
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you would validate credentials here.
-    // For now, we simulate a successful login and redirect.
-    
-    // Use window.location instead of router.push for the preview environment
-    window.location.href = '/dashboard'; 
+    window.location.href = "/dashboard";
   };
 
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl animate-fade-in-up">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Welcome back</h1>
-        <p className="text-gray-400 text-sm">Log in to continue your exam preparation.</p>
+    <div className="bg-[#FFFFFF] dark:bg-[#1C1E29] border border-[#E2E8F0] dark:border-[#303241] rounded-2xl p-8 shadow-sm animate-fade-in-up">
+      <div className="mb-7">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5] dark:text-[#A5B4FC] mb-1.5">
+          Student Portal
+        </p>
+        <h1 className="font-serif text-3xl font-semibold text-[#1E293B] dark:text-[#E5E7EB] mb-1.5">
+          Welcome back
+        </h1>
+        <p className="text-[#64748B] dark:text-[#9CA3AF] text-sm">
+          Log in to continue your study plans and revision decks.
+        </p>
       </div>
 
       <form className="space-y-5" onSubmit={handleLogin}>
         {/* Email */}
-        <div className="space-y-1">
-          <label className="text-xs font-bold text-gray-400 uppercase tracking-wider">Email Address</label>
-          <input 
-            type="email" 
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-[#64748B] dark:text-[#9CA3AF] uppercase tracking-wider">
+            Email Address
+          </label>
+          <input
+            type="email"
             placeholder="student@university.edu"
             required
-            className="w-full bg-[#0a1f33]/50 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#2fcf9c] focus:ring-1 focus:ring-[#2fcf9c] transition-all"
+            className="w-full bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] rounded-xl px-4 py-3 text-sm text-[#1E293B] dark:text-[#E5E7EB] placeholder-[#64748B]/60 dark:placeholder-[#9CA3AF]/60 focus:outline-none focus:border-[#4F46E5] dark:focus:border-[#A5B4FC] transition-colors"
             suppressHydrationWarning
           />
         </div>
 
         {/* Password */}
-        <div className="space-y-1 relative">
-          <div className="flex justify-between">
-            <label className="text-xs font-bold text-gray-400 uppercase tracking-wider">Password</label>
-            <a href="#" className="text-xs text-[#2fcf9c] hover:underline">Forgot?</a>
+        <div className="space-y-1.5">
+          <div className="flex justify-between items-center">
+            <label className="text-xs font-semibold text-[#64748B] dark:text-[#9CA3AF] uppercase tracking-wider">
+              Password
+            </label>
+            <a
+              href="#"
+              className="text-xs font-medium text-[#4F46E5] dark:text-[#A5B4FC] hover:underline"
+            >
+              Forgot password?
+            </a>
           </div>
           <div className="relative">
-            <input 
-              type={showPassword ? "text" : "password"} 
+            <input
+              type={showPassword ? "text" : "password"}
               placeholder="••••••••"
               required
-              className="w-full bg-[#0a1f33]/50 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#2fcf9c] focus:ring-1 focus:ring-[#2fcf9c] transition-all pr-10"
+              className="w-full bg-[#F8FAFC] dark:bg-[#12131A] border border-[#E2E8F0] dark:border-[#303241] rounded-xl px-4 py-3 pr-10 text-sm text-[#1E293B] dark:text-[#E5E7EB] placeholder-[#64748B]/60 dark:placeholder-[#9CA3AF]/60 focus:outline-none focus:border-[#4F46E5] dark:focus:border-[#A5B4FC] transition-colors"
               suppressHydrationWarning
             />
-            <button 
+            <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] dark:text-[#9CA3AF] hover:text-[#1E293B] dark:hover:text-[#E5E7EB] transition-colors cursor-pointer"
               suppressHydrationWarning
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
             </button>
           </div>
         </div>
 
-        <button 
+        <button
           type="submit"
-          className="w-full bg-[#2fcf9c] hover:bg-[#3ddc95] text-[#0a1f33] font-bold py-3.5 rounded-lg transition-all transform hover:scale-[1.02] shadow-[0_0_20px_rgba(47,207,156,0.3)] mt-6 flex items-center justify-center gap-2"
+          className="w-full bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#A5B4FC] dark:hover:bg-[#818CF8] text-white dark:text-[#12131A] font-semibold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
           suppressHydrationWarning
         >
-          Log In <LogIn size={18} />
+          Log In <LogIn size={17} />
         </button>
       </form>
 
       {/* Footer */}
-      <div className="mt-8 text-center border-t border-white/10 pt-6">
-        <p className="text-gray-400 text-sm mb-4">
-          Don't have an account?{' '}
-          <a href="/signup" className="text-[#2fcf9c] font-bold hover:underline">
-            Sign up
-          </a>
+      <div className="mt-7 text-center border-t border-[#E2E8F0] dark:border-[#303241] pt-5">
+        <p className="text-[#64748B] dark:text-[#9CA3AF] text-sm mb-3">
+          New to Study Buckle?{" "}
+          <Link
+            href="/signup"
+            className="text-[#4F46E5] dark:text-[#A5B4FC] font-semibold hover:underline"
+          >
+            Create an account
+          </Link>
         </p>
-        <p className="text-xs text-gray-500 leading-relaxed">
-          By continuing, you agree to our <a href="#" className="underline hover:text-gray-400">Terms</a> and <a href="#" className="underline hover:text-gray-400">Privacy Policy</a>.
+        <p className="text-xs text-[#64748B] dark:text-[#9CA3AF]">
+          By continuing, you agree to our{" "}
+          <a href="#" className="underline hover:text-[#1E293B] dark:hover:text-[#E5E7EB]">
+            Terms
+          </a>{" "}
+          and{" "}
+          <a href="#" className="underline hover:text-[#1E293B] dark:hover:text-[#E5E7EB]">
+            Privacy Policy
+          </a>
+          .
         </p>
       </div>
     </div>
