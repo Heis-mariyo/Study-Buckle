@@ -54,7 +54,7 @@ const LandingPage = () => {
                 </strong>{" "}
                 organises your handouts, past questions, and revision notes into
                 clear study plans, active-recall flashcards, and verified
-                tutorial practice—so every study hour counts.
+                tutorial practice so every study hour counts.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
